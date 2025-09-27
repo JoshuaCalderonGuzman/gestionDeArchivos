@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Archivos Cargados</title>
+</head>
+<body>
+    <h1>Archivos Cargados</h1>
+    <ul>
+        {% for upload in uploads %}
+            <li>
+                <a href="{{ upload.file.url }}" target="_blank">{{ upload.file.name }}</a> 
+                (Subido: {{ upload.upload.at }}) 
+                <a href="{% url 'delete' upload.pk %}" onclick="return confirm('¿Estás seguro?');">Eliminar</a>
+            </li>
+        {% empty %}
+            <li>No hay archivos cargados aún.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'upload' %}">Volver a cargar</a>
+</body>
+</html>

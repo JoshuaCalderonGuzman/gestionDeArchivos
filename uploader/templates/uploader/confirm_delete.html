@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirmar Eliminación</title>
+</head>
+<body>
+    <h1>¿Estás seguro de eliminar el archivo?</h1>
+    <p>Archivo: {{ upload.file.name }}</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Sí, eliminar</button>
+        <button type="button" 
+        onclick="window.location.href='{% url 'list' %}'">
+        No, cancelar</button>
+    </form>
+</body>
+</html>
